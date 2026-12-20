@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Cat from '../components/Cat.astro';
+---
+
+<Base>
+  <main class="main">
+    <div class="card" data-card>
+      <h1 class="text text--name">Rishabh Rao</h1>
+      <p class="text text--big">I do stuff</p>
+      <p class="text text--aside">(Mostly software development)</p>
+      {/* Picked from the time of day by the script below. Without
+          JavaScript, this is what shows. */}
+      <p class="text text--small">
+        Right now, I'm probably <span id="right-now">building awesome things</span>
+      </p>
+      <script is:inline>
+        // Runs straight away, so the line never flickers. Same window as the
+        // old site: 19:00 to 04:59 UTC, which is 12:30 AM to 10:29 AM in India.
+        (() => {
+          const things = ['laughing at cat memes', 'building awesome things', 'watching a movie'];
+          const hour = new Date().getUTCHours();
+          document.getElementById('right-now').textContent =
+            hour >= 19 || hour <= 4 ? 'sleeping' : things[Math.floor(Math.random() * things.length)];
+        })();
+      </script>
+
+      <nav class="details" aria-label="Elsewhere">
+        <ul class="links">
+          <li><a class="link" href="https://www.linkedin.com/in/rishabhrao/">linkedin</a></li>
+          <li><a class="link" href="https://github.com/rishabhr16">github</a></li>
+        </ul>
+      </nav>
+
+      <Cat />
+    </div>
+  </main>
+</Base>
+

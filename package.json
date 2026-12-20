@@ -1,0 +1,20 @@
+{
+  "name": "rishabh-rao",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Rishabh Rao",
+  "author": "Rishabh",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/roboto-mono": "^5.3.1",
+    "astro": "^7.5.2"
+  }
+}

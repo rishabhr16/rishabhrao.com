@@ -1,0 +1,181 @@
+/*
+ * The look is carried over from the Gatsby version as-is: cream paper, a
+ * thick ink border with a hard grey shadow, Roboto Mono in capitals, and a
+ * lime highlighter on links.
+ */
+
+:root {
+  --ink: #3b3c37;
+  --shadow: #545450;
+  --paper: #fffaf0;
+  --lime: #bef264;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  /* On phones the cat ducks out past the right edge of the screen. Without
+     this, that made the whole page scroll sideways. */
+  overflow-x: hidden;
+}
+
+/* Page ------------------------------------------------------------------ */
+
+.main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* min-height, not height: on a short screen the card grows the page and
+     scrolls, instead of spilling off the top where nobody can reach it. */
+  min-height: calc(100vh - 100px);
+  min-height: calc(100svh - 100px);
+  font-family: 'Roboto Mono', monospace;
+  color: var(--ink);
+}
+
+/* Card ------------------------------------------------------------------ */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  min-width: 280px;
+  border: 3px var(--ink) solid;
+  box-shadow: 5px 5px 0 0 var(--shadow);
+  padding: 20px 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+.text {
+  margin: 0;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.text--name { font-size: 1.7em; }
+.text--big { font-size: 2.5em; }
+.text--aside { font-size: 1em; margin-bottom: 20px; }
+.text--small { font-size: 0.85em; }
+
+.details {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  margin-top: 50px;
+  min-width: 500px;
+}
+
+/* Links ----------------------------------------------------------------- */
+
+.links {
+  height: 50px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  width: 100px;
+  margin: 10px;
+}
+
+/* The highlighter grows from the left edge. It used to be a 200%-wide
+   gradient slid into view, which left a 1px lime sliver showing at rest. */
+.link {
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 100%;
+  transition: background-size 0.5s ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 100%;
+}
+
+/* Cat ------------------------------------------------------------------- */
+
+.cat {
+  position: absolute;
+  top: var(--cat-top, 0px);
+  width: 100px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 4s ease;
+}
+
+.cat img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cat--right {
+  right: 0;
+  transform: translate3d(100px, 0, 0);
+}
+
+.cat--left {
+  left: 0;
+  transform: translate3d(-100px, 0, 0);
+}
+
+.cat.is-shown {
+  transform: translate3d(0, 0, 0);
+}
+
+.card.is-busy .cat {
+  cursor: auto;
+}
+
+.cat:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: -3px;
+}
+
+/* Smaller screens --------------------------------------------------------- */
+
+@media only screen and (max-width: 750px) {
+  .main {
+    align-items: flex-start;
+    padding: 50px 20px;
+  }
+  .card {
+    padding: 20px 10px;
+  }
+}
+
+@media only screen and (max-width: 550px) {
+  .card {
+    position: static;
+  }
+  .details {
+    min-width: 0;
+  }
+}
+
+/* A phone on its side: give the card some air above and below. */
+@media only screen and (max-height: 500px) {
+  .main {
+    padding-block: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat,
+  .link {
+    transition: none;
+  }
+}

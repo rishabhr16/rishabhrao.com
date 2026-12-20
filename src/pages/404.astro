@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Cat from '../components/Cat.astro';
+---
+
+<Base title="Not found · Rishabh Rao" description="There is nothing at this address.">
+  <main class="main">
+    <div class="card" data-card>
+      <h1 class="text text--name">404</h1>
+      <p class="text text--big">Nothing here</p>
+      <p class="text text--small">Even the cat looked</p>
+
+      <nav class="details" aria-label="Back">
+        <ul class="links">
+          <li><a class="link" href="/">home</a></li>
+        </ul>
+      </nav>
+
+      <Cat />
+    </div>
+  </main>
+</Base>

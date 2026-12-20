@@ -1,0 +1,63 @@
+---
+/**
+ * The peeking cat. It sits on the right edge of the closest card. Click it
+ * (or focus it and press Enter) and it ducks out over four seconds, then
+ * peeks back in from the other side at a random height.
+ *
+ * The images are 200px wide so they stay sharp on retina screens.
+ *
+ * There are two cats, one per side, so the swap happens while both are out
+ * of sight rather than sliding one cat across the card.
+ */
+import catRight from '../assets/cat-right.png';
+import catLeft from '../assets/cat-left.png';
+---
+
+<button type="button" class="cat cat--right is-shown" aria-label="Poke the cat" data-cat="right">
+  <img src={catRight.src} alt="" width="100" height="141" />
+</button>
+<button type="button" class="cat cat--left" aria-label="Poke the cat" data-cat="left" inert>
+  <img src={catLeft.src} alt="" width="100" height="141" />
+</button>
+
+<script>
+  const HIDE_MS = 4000;
+
+  for (const card of document.querySelectorAll<HTMLElement>('[data-card]')) {
+    const right = card.querySelector<HTMLButtonElement>('[data-cat="right"]');
+    const left = card.querySelector<HTMLButtonElement>('[data-cat="left"]');
+    if (!right || !left) continue;
+
+    let shown = right;
+    let busy = false;
+
+    const poke = () => {
+      if (busy) return;
+      busy = true;
+      card.classList.add('is-busy');
+
+      const hadFocus = document.activeElement === shown;
+      const next = shown === right ? left : right;
+
+      shown.classList.remove('is-shown');
+      shown.inert = true;
+
+      setTimeout(() => {
+        const max = Math.floor(card.offsetHeight - 112);
+        const top = Math.floor(Math.random() * Math.max(max, 0));
+        card.style.setProperty('--cat-top', `${top}px`);
+
+        next.inert = false;
+        next.classList.add('is-shown');
+        if (hadFocus) next.focus({ preventScroll: true });
+
+        shown = next;
+        busy = false;
+        card.classList.remove('is-busy');
+      }, HIDE_MS);
+    };
+
+    right.addEventListener('click', poke);
+    left.addEventListener('click', poke);
+  }
+</script>
