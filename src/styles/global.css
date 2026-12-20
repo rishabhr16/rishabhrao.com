@@ -80,14 +80,14 @@ body {
   display: flex;
   flex-direction: column;
   text-align: center;
-  margin-top: 30px;
+  margin-top: 50px;
   min-width: 500px;
 }
 
 /* Links ----------------------------------------------------------------- */
 
 .links {
-  height: 40px;
+  height: 50px;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -98,8 +98,8 @@ body {
 }
 
 .links li {
-  /* Each link takes its own width, so the gaps between them stay even. */
-  margin: 10px 18px;
+  width: 100px;
+  margin: 10px;
 }
 
 /* The highlighter grows from the left edge. It used to be a 200%-wide
@@ -181,9 +181,6 @@ body {
   }
   .details {
     min-width: 0;
-  }
-  .links li {
-    margin: 10px 14px;
   }
 }
 
