@@ -33,6 +33,24 @@ body {
   color: var(--ink);
 }
 
+/* The card, with one line about me underneath. */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.about {
+  /* width 0 + min-width 100%: wrap to the card's width instead of
+     stretching the column wider than the card. */
+  width: 0;
+  min-width: 100%;
+  margin: 24px 0 0;
+  font-size: 0.75em;
+  line-height: 1.7;
+  text-align: center;
+  text-transform: uppercase;
+}
+
 /* Card ------------------------------------------------------------------ */
 
 .card {
@@ -62,14 +80,14 @@ body {
   display: flex;
   flex-direction: column;
   text-align: center;
-  margin-top: 50px;
+  margin-top: 30px;
   min-width: 500px;
 }
 
 /* Links ----------------------------------------------------------------- */
 
 .links {
-  height: 50px;
+  height: 40px;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -80,8 +98,8 @@ body {
 }
 
 .links li {
-  width: 100px;
-  margin: 10px;
+  /* Each link takes its own width, so the gaps between them stay even. */
+  margin: 10px 18px;
 }
 
 /* The highlighter grows from the left edge. It used to be a 200%-wide
@@ -163,6 +181,9 @@ body {
   }
   .details {
     min-width: 0;
+  }
+  .links li {
+    margin: 10px 14px;
   }
 }
 
