@@ -33,6 +33,24 @@ body {
   color: var(--ink);
 }
 
+/* The card, with one line about me underneath. */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.about {
+  /* width 0 + min-width 100%: wrap to the card's width instead of
+     stretching the column wider than the card. */
+  width: 0;
+  min-width: 100%;
+  margin: 24px 0 0;
+  font-size: 0.75em;
+  line-height: 1.7;
+  text-align: center;
+  text-transform: uppercase;
+}
+
 /* Card ------------------------------------------------------------------ */
 
 .card {
